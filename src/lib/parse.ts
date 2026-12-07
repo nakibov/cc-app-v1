@@ -71,7 +71,7 @@ export function parseQms(filename: string, text: string): QmsData {
       if (u) units = u.trim();
     }
     const m = line.match(chRe);
-    if (m && m[5] === "ON") {
+    if (m) {
       channels.push({ id: Number(m[1]), mass: Number(m[2]), name: m[3] });
     }
     if (/^Time\s*\(s\)/i.test(line)) {
